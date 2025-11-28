@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Search Filter</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { padding: 8px; width: 250px; margin-bottom: 15px; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<h2>Student List – Live Search</h2>
+
+<input type="text" id="searchInput" placeholder="Search by name or roll...">
+
+<ul id="studentList">
+    <li data-roll="101">101 - Ramesh</li>
+    <li data-roll="102">102 - Suresh</li>
+    <li data-roll="103">103 - Meena</li>
+    <li data-roll="104">104 - Divya</li>
+    <li data-roll="105">105 - Kiran</li>
+</ul>
+
+<script>
+    const search = document.getElementById("searchInput");
+    const listItems = document.querySelectorAll("#studentList li");
+
+    search.addEventListener("keyup", () => {
+        let text = search.value.toLowerCase();
+
+        listItems.forEach(item => {
+            let name = item.textContent.toLowerCase();
+            let roll = item.getAttribute("data-roll");
+
+            if (name.includes(text) || roll.includes(text)) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
